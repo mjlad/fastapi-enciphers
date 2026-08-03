@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name            = "fastapi-enciphers"
-version         = "0.1.0"
+version         = "2.0.0"
 description     = "Encrypted session middleware for FastAPI using enciphers"
 readme          = "README.md"
 license         = { text = "Apache-2.0" }
@@ -13,7 +13,7 @@ keywords        = ["fastapi", "starlette", "session", "encryption", "enciphers"]
 requires-python = ">=3.11"
 dependencies    = [
     "starlette >= 0.20",
-    "enciphers",
+    "enciphers >= 2, < 3",
     "orjson",
 ]
 

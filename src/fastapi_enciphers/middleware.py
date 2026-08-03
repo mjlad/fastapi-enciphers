@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import secrets
+import time
 import orjson
 from typing import Literal
 from starlette.datastructures import MutableHeaders
 from starlette.middleware.sessions import Session
 from starlette.requests import HTTPConnection
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
-from enciphers import Encipher
+from enciphers import Encipher, Backend
 
 
 class EnciphersMiddleware:
@@ -22,7 +23,7 @@ class EnciphersMiddleware:
         from fastapi_enciphers import EnciphersMiddleware
 
         app = FastAPI()
-        app.add_middleware(EnciphersMiddleware, step=7, key=42)
+        app.add_middleware(EnciphersMiddleware, backend=Backend.AES256_GCM, key=42)
 
         @app.get("/login")
         async def login(request: Request):
@@ -33,7 +34,7 @@ class EnciphersMiddleware:
 
         app.add_middleware(
             EnciphersMiddleware,
-            step = 7,          # optional — random if not provided
+            backend = Backend.AES256_GCM,  # optional — this is already the default
             key = 42,         # optional — random if not provided
             key_env = "MY_KEY",   # optional — read key from environment
         )
@@ -46,7 +47,7 @@ class EnciphersMiddleware:
     def __init__(
         self,
         app: ASGIApp,
-        step: int | None = None,
+        backend: Backend = Backend.AES256_GCM,
         key: int | None = None,
         key_env: str | None = None,
         session_cookie: str = "session",
@@ -57,7 +58,7 @@ class EnciphersMiddleware:
         domain: str | None = None,
     ) -> None:
         self.app = app
-        self.cipher = self._setup(step, key, key_env)
+        self.cipher = self._setup(backend, key, key_env)
         self.session_cookie = session_cookie
         self.max_age = max_age
         self.path = path
@@ -68,12 +69,10 @@ class EnciphersMiddleware:
             self.security_flags += f"; domain={domain}"
 
     @staticmethod
-    def _setup(step: int | None, key: int | None, key_env: str | None) -> Encipher:
-        if not step:
-            step = secrets.randbelow(255) + 1
+    def _setup(backend: Backend, key: int | None, key_env: str | None) -> Encipher:
         if not key and not key_env:
-            key = secrets.randbits(64)
-        return Encipher(step=step, key=key, key_env=key_env)
+            key = secrets.randbits(128)
+        return Encipher(backend, key=key, key_env=key_env)
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] not in ("http", "websocket"):
@@ -103,7 +102,8 @@ class EnciphersMiddleware:
                     headers.add_vary_header("Cookie")
 
                 if session.modified and session:
-                    data = self.cipher.encrypt(orjson.dumps(dict(session)))
+                    expires_at = int(time.time()) + self.max_age if self.max_age else None
+                    data = self.cipher.encrypt(orjson.dumps(dict(session)), expires_at=expires_at)
                     header_value = "{session_cookie}={data}; path={path}; {max_age}{security_flags}".format(
                         session_cookie = self.session_cookie,
                         data = data,
