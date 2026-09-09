@@ -19,11 +19,12 @@ class EnciphersMiddleware:
 
     Usage::
 
+        from enciphers import Backend
         from fastapi import FastAPI, Request
         from fastapi_enciphers import EnciphersMiddleware
 
         app = FastAPI()
-        app.add_middleware(EnciphersMiddleware, backend=Backend.AES256_GCM, key=42)
+        app.add_middleware(EnciphersMiddleware, key_env="CIPHER_KEY")
 
         @app.get("/login")
         async def login(request: Request):
@@ -35,8 +36,7 @@ class EnciphersMiddleware:
         app.add_middleware(
             EnciphersMiddleware,
             backend = Backend.AES256_GCM,  # optional — this is already the default
-            key = 42,         # optional — random if not provided
-            key_env = "MY_KEY",   # optional — read key from environment
+            key_env = "CIPHER_KEY",  # stored random 128-bit key, as a decimal string
         )
 
     Warning::
@@ -70,7 +70,7 @@ class EnciphersMiddleware:
 
     @staticmethod
     def _setup(backend: Backend, key: int | None, key_env: str | None) -> Encipher:
-        if not key and not key_env:
+        if key is None and key_env is None:
             key = secrets.randbits(128)
         return Encipher(backend, key=key, key_env=key_env)
 
@@ -102,7 +102,12 @@ class EnciphersMiddleware:
                     headers.add_vary_header("Cookie")
 
                 if session.modified and session:
-                    expires_at = int(time.time()) + self.max_age if self.max_age else None
+                    # Preserve zero max_age as no expiry. enciphers 3 rejects
+                    # expires_at=0; non-expiring tokens must receive None.
+                    expires_at = (
+                        None if self.max_age in (None, 0)
+                        else int(time.time()) + self.max_age
+                    )
                     data = self.cipher.encrypt(orjson.dumps(dict(session)), expires_at=expires_at)
                     header_value = "{session_cookie}={data}; path={path}; {max_age}{security_flags}".format(
                         session_cookie = self.session_cookie,

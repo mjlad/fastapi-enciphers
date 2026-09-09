@@ -1,0 +1,55 @@
+{
+  "producer": "enciphers 2.0.0 / encipher 2.0.0",
+  "key": 88962710306127702866241727433142015,
+  "payload": "{\"id\":\"1\",\"name\":\"مرحبا\"}",
+  "cases": [
+    {
+      "backend": "AES256_GCM",
+      "expires_at": null,
+      "purpose": null,
+      "token": "uA4lxawO6hKUXngl.AQAAAAAAAAAAB3Nlc3Npb24=.trhES8fjaoXrm-KBENanxJ3liSnbcb_LdcHaPjb5TxpXyXfXZ6kO3Lw7rRq3pw=="
+    },
+    {
+      "backend": "AES256_GCM",
+      "expires_at": 0,
+      "purpose": null,
+      "token": "2ydShuwkEHunP5lj.AQAAAAAAAAAAB3Nlc3Npb24=.GXmEDofuJSyG9PIIxmU4Kpx-AZ-0SQNzACb6eG1ldRY4VeFoTtKFseZBFcvhDA=="
+    },
+    {
+      "backend": "AES256_GCM",
+      "expires_at": 18446744073709551615,
+      "purpose": "password-reset",
+      "token": "htszopLEUz5NNqoR.Af__________DnBhc3N3b3JkLXJlc2V0.5PgNd3EaUO1PUb9LlJrPX97vKM8PvwtteaFgDT-YRYeJsmZQVAyJ8RwaKo1emA=="
+    },
+    {
+      "backend": "AES256_GCM",
+      "expires_at": 1,
+      "purpose": null,
+      "token": "9cPvizfJBrVQfAg8.AQAAAAAAAAABB3Nlc3Npb24=.u6ZOna52-O0HndIQob0_Pro65xJfFM5xKalOgK2tFNtHz381rHddOx106Elvrw=="
+    },
+    {
+      "backend": "XCHACHA20_POLY1305",
+      "expires_at": null,
+      "purpose": null,
+      "token": "zv_6ZK-ox_xUcIF9o67XagsT3O6-IPiZ.AQAAAAAAAAAAB3Nlc3Npb24=.YG95MPM2BMtSSK2ZbSn6RYbnY9wJeCnHhpXOjFuiYiC5eWehg9ZNA2OPGq0Iag=="
+    },
+    {
+      "backend": "XCHACHA20_POLY1305",
+      "expires_at": 0,
+      "purpose": null,
+      "token": "hhY5E2XYRAJFe6K1YR9gqEyb3hR-Wsbj.AQAAAAAAAAAAB3Nlc3Npb24=.7URoWefDG3TPi1nc1_JusMUu6dJxvSVTf5IEbiziF2sjISg108Eimd8xE7C2Ag=="
+    },
+    {
+      "backend": "XCHACHA20_POLY1305",
+      "expires_at": 18446744073709551615,
+      "purpose": "password-reset",
+      "token": "JAHfrXFaAteDqfxdi6HNBcoQz23ijOu5.Af__________DnBhc3N3b3JkLXJlc2V0.3lBcgk1uAj5IK2mAP1BtszpDZt7rFLiH2ZixXe6hyiCAl7rWF1tUnUt-mAup4Q=="
+    },
+    {
+      "backend": "XCHACHA20_POLY1305",
+      "expires_at": 1,
+      "purpose": null,
+      "token": "sj_zfKheKBSluvo6VkjRGwu2BM7vzrRd.AQAAAAAAAAABB3Nlc3Npb24=.Z0omXvRDixwNNjYbjbZ40qEhxtaySPGE-mbCUZeJZhH1Uezy_G2vvmoFL1nJpQ=="
+    }
+  ]
+}

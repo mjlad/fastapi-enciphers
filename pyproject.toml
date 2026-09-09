@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name            = "fastapi-enciphers"
-version         = "2.0.0"
+version         = "3.0.0"
 description     = "Encrypted session middleware for FastAPI using enciphers"
 readme          = "README.md"
 license         = { text = "Apache-2.0" }
@@ -12,8 +12,9 @@ authors         = [{ name = "Mejlad Alsubaie" }]
 keywords        = ["fastapi", "starlette", "session", "encryption", "enciphers"]
 requires-python = ">=3.11"
 dependencies    = [
-    "starlette >= 0.20",
-    "enciphers >= 2, < 3",
+    "starlette >= 1.0, < 2",
+    "itsdangerous >= 2.1",
+    "enciphers >= 3, < 4",
     "orjson",
 ]
 
@@ -25,12 +26,19 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Security :: Cryptography",
     "Framework :: FastAPI",
 ]
 
 [project.urls]
 Homepage = "https://github.com/mjlad/fastapi-enciphers"
+
+[project.optional-dependencies]
+test = ["fastapi", "httpx", "pytest >= 8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/fastapi_enciphers"]
